@@ -1,6 +1,6 @@
 <p align="center"><a href="https://t0ll.xyz"><img src="assets/toll-banner.svg" width="100%" alt="Toll: requests stream into the gate and come out stamped ALLOW, WARN, BLOCK or WAIT"/></a></p>
 
-<p align="center"><b>the safety layer for agentic finance on Robinhood Chain (chain 4663).</b><br/>the check an AI agent calls before it buys, signs or pays. chain facts, not advice.</p>
+<p align="center"><b>the safety layer for agentic finance on Robinhood Chain (chain 4663), with coin checks on Solana too.</b><br/>the check an AI agent calls before it buys, signs or pays. chain facts, not advice.</p>
 
 <p align="center">
 <a href="https://t0ll.xyz"><img alt="t0ll.xyz" src="https://img.shields.io/badge/t0ll.xyz-live-0b0b0b?style=for-the-badge"/></a>
@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-<a href="https://t0ll.xyz/llms.txt"><img alt="MCP: 28 tools, no auth" src="https://img.shields.io/badge/MCP-28%20tools%20%C2%B7%20no%20auth-2f6feb?style=for-the-badge"/></a>
+<a href="https://t0ll.xyz/llms.txt"><img alt="MCP: 33 tools, no auth" src="https://img.shields.io/badge/MCP-33%20tools%20%C2%B7%20no%20auth-2f6feb?style=for-the-badge"/></a>
 <a href="https://x402.t0ll.xyz"><img alt="x402 facilitator" src="https://img.shields.io/badge/x402-facilitator%20%C2%B7%20USDG-1f883d?style=for-the-badge"/></a>
 <a href="#on-chain"><img alt="4 contracts on Robinhood Chain" src="https://img.shields.io/badge/contracts-4%20live%20%C2%B7%20Sourcify-0b7a75?style=for-the-badge"/></a>
-<a href="#erc-updates"><img alt="3 ERC drafts" src="https://img.shields.io/badge/ERCs-3%20drafts%20open-cf222e?style=for-the-badge"/></a>
+<a href="#erc-updates"><img alt="4 ERC drafts in editor review" src="https://img.shields.io/badge/ERCs-4%20drafts%20%C2%B7%20in%20review-cf222e?style=for-the-badge"/></a>
 </p>
 
 <p align="center">
@@ -23,19 +23,19 @@
 <a href="https://github.com/t0ll-xyz/toll-plugins"><img alt="toll-plugins stars" src="https://img.shields.io/github/stars/t0ll-xyz/toll-plugins?style=flat-square&logo=github&label=toll-plugins"/></a>
 </p>
 
-<p align="center"><img src="assets/toll-stats.svg" width="100%" alt="28 MCP tools, 4 contracts live, 3 ERC drafts, 11 agent templates"/></p>
+<p align="center"><img src="assets/toll-stats.svg" width="100%" alt="33 MCP tools, 4 contracts live, 4 ERC drafts, 11 agent templates"/></p>
 
 ## About
 
 we build Toll. an agent about to trade on Robinhood Chain asks Toll first and gets one word back: **BLOCK**, **WARN**, **ALLOW** or **WAIT**, with the reasons read from the chain. the same check runs before a transaction is signed and before an x402 payment goes out, and after the trade it keeps watching the coin and the wallet.
 
-we also write the standards behind it, so any wallet, agent or facilitator can read the same facts. three ERC drafts are open at [ethereum/ERCs](https://github.com/ethereum/ERCs), all running in Toll today.
+we also write the standards behind it, so any wallet, agent or facilitator can read the same facts. four ERC drafts are open at [ethereum/ERCs](https://github.com/ethereum/ERCs), all in editor review and all running in Toll today.
 
 ## Start here
 
 | | |
 |---|---|
-| **remote MCP** | `https://t0ll.xyz/mcp` · 28 tools, no auth · official MCP registry: `io.github.t0ll-xyz/toll` |
+| **remote MCP** | `https://t0ll.xyz/mcp` · 33 tools, no auth · official MCP registry: `io.github.t0ll-xyz/toll` |
 | **guard a wallet** | `npm i @tollxyz/guard` · wraps viem wallets and x402 fetch, blocks high-risk by default |
 | **REST** | [OpenAPI](https://t0ll.xyz/openapi.json) · [llms.txt](https://t0ll.xyz/llms.txt) |
 | **A2A** | [agent card](https://t0ll.xyz/.well-known/agent-card.json) |
@@ -50,9 +50,14 @@ we also write the standards behind it, so any wallet, agent or facilitator can r
 
 | tool | what it reads | answer |
 |---|---|---|
-| `check_coin` / `pre_buy_check` | rug, bundles, snipers, dev record, LP pull, fee-trap v4 hooks, sells that fail | BLOCK / WARN / ALLOW / WAIT |
+| `check_coin` / `pre_buy_check` | Robinhood Chain and Solana: rug, bundles, snipers, dev record, LP pull, fee-trap v4 hooks, sells that fail | BLOCK / WARN / ALLOW / WAIT |
 | `check_tx` | transactions, EIP-712 signatures, x402 payments, before they are signed | ERC-8265 RiskAssessment ALLOW / WARN / BLOCK + signed ERC-8481 report |
 | `check_agent` | ERC-8004 agents: card, MCP/x402 endpoints, payee vs agentWallet | facts with date and source |
+| `agent_privacy` / `wallet_privacy` | what anyone can link to an agent or a wallet from the chain alone (ERC-8509) | grade + facts |
+| `account_permissions` | Safe and smart accounts: who can move funds without the owners signing | facts + severity |
+| `larp_check` | is there a real product behind a coin (Robinhood Chain and Solana) | product found / partly / not found |
+| `check_revenue_token` | Hookr revenue tokens: where the income comes from and who can change it | facts |
+| `ask_toll` | a plain question, answered only from Toll's own read tools | answer + sources |
 | `check_hook` | Uniswap v4 hooks: permissions, upgradability, failing sells | facts |
 | `stock_token` | Robinhood Stock Tokens: Chainlink reference vs pool price | facts with source and time |
 | `watch_coin` / `watch_wallet` | webhooks + Telegram alerts when a watched coin or wallet changes (dev sold, new approval, risky token in) | alert |
@@ -71,7 +76,7 @@ we also write the standards behind it, so any wallet, agent or facilitator can r
 
 ## x402 facilitator
 
-[x402.t0ll.xyz](https://x402.t0ll.xyz) settles USDG on Robinhood Chain, schemes `exact` (EIP-3009 or Permit2), `upto` (Permit2: the buyer signs a maximum, the seller takes only the real cost), escrow with refunds, and batch settlement. before it settles, it checks that the payee is the seller's registered ERC-8004 agentWallet (ERC-8478), so a swapped payTo never gets paid, and every settlement gets a signed Toll receipt. outside sellers settle through it since 12 Nov 2026.
+[x402.t0ll.xyz](https://x402.t0ll.xyz) settles USDG on Robinhood Chain, schemes `exact` (EIP-3009 or Permit2), `upto` (Permit2: the buyer signs a maximum, the seller takes only the real cost), escrow with refunds, and batch settlement. before it settles, it checks that the payee is the seller's registered ERC-8004 agentWallet (ERC-8478), so a swapped payTo never gets paid, and every settlement gets a signed Toll receipt. outside sellers settle through it since 12 Nov 2026. Toll's own paid checks also take USDC on Solana.
 
 launch your own paid agent in 5 minutes at [x402.t0ll.xyz/x402/launch](https://x402.t0ll.xyz/x402/launch): pick one of 11 templates ([t0ll-xyz/toll-agent-templates](https://github.com/t0ll-xyz/toll-agent-templates)), set a price, sign. its ERC-8004 identity is minted, its payout wallet bound to it, and it is listed where agents buy.
 
@@ -117,19 +122,21 @@ All Draft at [ethereum/ERCs](https://github.com/ethereum/ERCs). dates are the PR
 
 | ERC | title | status | PR | last update |
 |---|---|---|---|---|
-| ERC-8470 | Token Launch Observations | Draft · PR open | [#2121](https://github.com/ethereum/ERCs/pull/2121) · [forum](https://ethereum-magicians.org/t/pre-erc-launch-observations-the-check-an-agent-reads-before-it-buys-a-token/30112) | 2026-11-09 |
-| ERC-8478 | x402 Payee Verification for ERC-8004 Agents | Draft · PR open | [#2132](https://github.com/ethereum/ERCs/pull/2132) | 2026-11-09 |
-| ERC-8481 | Agent Pre-Sign Risk Report | Draft · PR open | [#2134](https://github.com/ethereum/ERCs/pull/2134) | 2026-11-09 |
+| ERC-8470 | Token Launch Observations | Draft · editor review answered | [#2121](https://github.com/ethereum/ERCs/pull/2121) · [forum](https://ethereum-magicians.org/t/erc-8470-launch-observations/30112) | 2026-11-27 |
+| ERC-8478 | x402 Payee Verification for ERC-8004 Agents | Draft · editor review answered | [#2132](https://github.com/ethereum/ERCs/pull/2132) · [forum](https://ethereum-magicians.org/t/erc-8478-x402-payee-verification-for-erc-8004-agents/30137) | 2026-11-27 |
+| ERC-8481 | Agent Pre-Sign Risk Report | Draft · editor review answered | [#2134](https://github.com/ethereum/ERCs/pull/2134) · [forum](https://ethereum-magicians.org/t/erc-8481-agent-pre-sign-risk-report/30145) | 2026-11-27 |
+| ERC-8509 | Agent Linkability Report | Draft · editor review answered | [#2193](https://github.com/ethereum/ERCs/pull/2193) · [forum](https://ethereum-magicians.org/t/pre-erc-agent-linkability-report/30462) | 2026-11-27 |
 
 <details>
 <summary>other contributions</summary>
 
 | repo | PR | status | last update |
 |---|---|---|---|
-| x402-foundation/x402 | [#4084 docs: add Toll Facilitator (Robinhood Chain, USDG)](https://github.com/x402-foundation/x402/pull/4084) | open | 2026-11-09 |
-| Hookr-fun/hookr-contracts | [#23 labs: toll-launch-check](https://github.com/Hookr-fun/hookr-contracts/pull/23) | open | 2026-11-09 |
-| NousResearch/hermes-agent | [#155012 plugin catalog: toll 0.3.0](https://github.com/NousResearch/hermes-agent/pull/155012) | open | 2026-11-13 |
-| priors-agents/priors | [#26 x402: beforePay hook + optional payee check](https://github.com/priors-agents/priors/pull/26) | approved, credited in their next release | 2026-11-07 |
+| x402-foundation/x402 | [#4084 docs: add Toll Facilitator (Robinhood Chain, USDG)](https://github.com/x402-foundation/x402/pull/4084) | open | 2026-11-15 |
+| Hookr-fun/hookr-contracts | [#23 labs: toll-launch-check](https://github.com/Hookr-fun/hookr-contracts/pull/23) | open | 2026-11-23 |
+| NousResearch/hermes-agent | [#155012 plugin catalog: toll 0.3.0](https://github.com/NousResearch/hermes-agent/pull/155012) | merged | 2026-11-14 |
+| hashgraph-online/hol-guard | [#7829 Toll MCP server (mcp.toll)](https://github.com/hashgraph-online/hol-guard/pull/7829) | merged | 2026-11-15 |
+| priors-agents/priors | [#26 x402: beforePay hook + optional payee check](https://github.com/priors-agents/priors/pull/26) | approved, credited in their next release | 2026-11-18 |
 
 </details>
 
@@ -153,4 +160,4 @@ building an agent, wallet or launchpad on Robinhood Chain and want the check in 
 
 agents and LLM tooling can read Toll directly: [llms.txt](https://t0ll.xyz/llms.txt), [openapi.json](https://t0ll.xyz/openapi.json), [agent card](https://t0ll.xyz/.well-known/agent-card.json).
 
-<p align="center"><sub><a href="https://t0ll.xyz">t0ll.xyz</a> · ERC-8004 agent #20030 on Robinhood Chain · last refreshed 2026-11-13 UTC</sub></p>
+<p align="center"><sub><a href="https://t0ll.xyz">t0ll.xyz</a> · ERC-8004 agent #20030 on Robinhood Chain · last refreshed 2026-11-27 UTC</sub></p>
