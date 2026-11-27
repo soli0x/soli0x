@@ -1,0 +1,67 @@
+# Lives in the soli0x/soli0x profile repo, next to a copy of this generator
+# (build.mjs + lib/ at the repo root, or adjust GEN below).
+name: README charts
+
+on:
+  schedule:
+    - cron: '40 0 * * *' # 00:40 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-charts
+  cancel-in-progress: false
+
+jobs:
+  charts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GEN: charts     # folder holding build.mjs and lib/
+      DEST: assets/charts
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch live stats
+        id: fetch
+        run: |
+          if curl -fsS --max-time 60 --retry 2 https://t0ll.xyz/api/readme/stats -o data.json \
+             && node -e 'const d=JSON.parse(require("fs").readFileSync("data.json","utf8")); if(!d||typeof d!=="object"||d.sample) process.exit(1)'; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::stats endpoint failed or returned bad JSON; keeping the current charts"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build charts
+        if: steps.fetch.outputs.ok == 'true'
+        run: |
+          node "$GEN/build.mjs" data.json out
+          for f in out/*.svg; do
+            python3 -c 'import sys,xml.dom.minidom as m; m.parse(sys.argv[1])' "$f" || { echo "::warning::$f is not valid SVG; keeping the current charts"; rm -rf out; break; }
+          done
+
+      - name: Copy into assets
+        if: steps.fetch.outputs.ok == 'true'
+        run: |
+          mkdir -p "$DEST"
+          if ls out/*.svg >/dev/null 2>&1; then cp out/*.svg "$DEST/"; fi
+
+      - name: Commit if changed
+        if: steps.fetch.outputs.ok == 'true'
+        run: |
+          git add "$DEST"
+          if git diff --cached --quiet; then
+            echo "charts unchanged"
+            exit 0
+          fi
+          git -c user.name="Toll" -c user.email="125651579+soli0x@users.noreply.github.com" \
+            commit -m "charts: refresh from t0ll.xyz $(date -u +%F)" \
+            --author="Toll <125651579+soli0x@users.noreply.github.com>"
+          git push
