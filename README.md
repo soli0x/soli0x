@@ -12,7 +12,7 @@
 <a href="https://t0ll.xyz/llms.txt"><img alt="MCP: 33 tools, no auth" src="https://img.shields.io/badge/MCP-33%20tools%20%C2%B7%20no%20auth-2f6feb?style=for-the-badge"/></a>
 <a href="https://x402.t0ll.xyz"><img alt="x402 facilitator" src="https://img.shields.io/badge/x402-facilitator%20%C2%B7%20USDG-1f883d?style=for-the-badge"/></a>
 <a href="#on-chain"><img alt="4 contracts on Robinhood Chain" src="https://img.shields.io/badge/contracts-4%20live%20%C2%B7%20Sourcify-0b7a75?style=for-the-badge"/></a>
-<a href="#erc-updates"><img alt="4 ERC drafts in editor review" src="https://img.shields.io/badge/ERCs-4%20drafts%20%C2%B7%20in%20review-cf222e?style=for-the-badge"/></a>
+<a href="#erc-updates"><img alt="4 ERCs merged into ethereum/ERCs" src="https://img.shields.io/badge/ERCs-4%20merged%20%C2%B7%20Draft-8250df?style=for-the-badge"/></a>
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
 
 we build Toll. an agent about to trade on Robinhood Chain asks Toll first and gets one word back: **BLOCK**, **WARN**, **ALLOW** or **WAIT**, with the reasons read from the chain. the same check runs before a transaction is signed and before an x402 payment goes out, and after the trade it keeps watching the coin and the wallet.
 
-we also write the standards behind it, so any wallet, agent or facilitator can read the same facts. four ERC drafts are open at [ethereum/ERCs](https://github.com/ethereum/ERCs), all in editor review and all running in Toll today.
+we also write the standards behind it, so any wallet, agent or facilitator can read the same facts. four of our ERCs were merged into [ethereum/ERCs](https://github.com/ethereum/ERCs) on 27 Nov 2026 as Drafts, and all four are running in Toll today.
 
 ## Start here
 
@@ -152,14 +152,14 @@ also: [t0ll-xyz/toll-launch-check](https://github.com/t0ll-xyz/toll-launch-check
 
 ## ERC updates
 
-All Draft at [ethereum/ERCs](https://github.com/ethereum/ERCs). dates are the PR's last update (UTC).
+All four merged into [ethereum/ERCs](https://github.com/ethereum/ERCs) as Draft on 2026-11-27 (UTC).
 
-| ERC | title | status | PR | last update |
+| ERC | title | status | PR | merged |
 |---|---|---|---|---|
-| ERC-8470 | Token Launch Observations | Draft · editor review answered | [#2121](https://github.com/ethereum/ERCs/pull/2121) · [forum](https://ethereum-magicians.org/t/erc-8470-launch-observations/30112) | 2026-11-27 |
-| ERC-8478 | x402 Payee Verification for ERC-8004 Agents | Draft · editor review answered | [#2132](https://github.com/ethereum/ERCs/pull/2132) · [forum](https://ethereum-magicians.org/t/erc-8478-x402-payee-verification-for-erc-8004-agents/30137) | 2026-11-27 |
-| ERC-8481 | Agent Pre-Sign Risk Report | Draft · editor review answered | [#2134](https://github.com/ethereum/ERCs/pull/2134) · [forum](https://ethereum-magicians.org/t/erc-8481-agent-pre-sign-risk-report/30145) | 2026-11-27 |
-| ERC-8509 | Agent Linkability Report | Draft · editor review answered | [#2193](https://github.com/ethereum/ERCs/pull/2193) · [forum](https://ethereum-magicians.org/t/pre-erc-agent-linkability-report/30462) | 2026-11-27 |
+| [ERC-8470](https://github.com/ethereum/ERCs/blob/master/ERCS/erc-8470.md) | Token Launch Observations | Draft · merged | [#2121](https://github.com/ethereum/ERCs/pull/2121) · [forum](https://ethereum-magicians.org/t/erc-8470-launch-observations/30112) | 2026-11-27 |
+| [ERC-8478](https://github.com/ethereum/ERCs/blob/master/ERCS/erc-8478.md) | x402 Payee Verification for ERC-8004 Agents | Draft · merged | [#2132](https://github.com/ethereum/ERCs/pull/2132) · [forum](https://ethereum-magicians.org/t/erc-8478-x402-payee-verification-for-erc-8004-agents/30137) | 2026-11-27 |
+| [ERC-8481](https://github.com/ethereum/ERCs/blob/master/ERCS/erc-8481.md) | Agent Pre-Sign Risk Report | Draft · merged | [#2134](https://github.com/ethereum/ERCs/pull/2134) · [forum](https://ethereum-magicians.org/t/erc-8481-agent-pre-sign-risk-report/30145) | 2026-11-27 |
+| [ERC-8509](https://github.com/ethereum/ERCs/blob/master/ERCS/erc-8509.md) | Agent Linkability Report | Draft · merged | [#2193](https://github.com/ethereum/ERCs/pull/2193) · [forum](https://ethereum-magicians.org/t/pre-erc-agent-linkability-report/30462) | 2026-11-27 |
 
 <details>
 <summary>other contributions</summary>
